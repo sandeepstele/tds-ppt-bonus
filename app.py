@@ -654,3 +654,15 @@ def _fit_into_box(img: Dict[str, int], box: Dict[str, int]) -> Dict[str, int]:
     nt = box["top"] + (bh - nh) // 2
     return _rect(nl, nt, nw, nh)
 
+
+# ---------- Server startup ----------
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(
+        "app:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True,
+        log_level="info"
+    )
+
